@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a space in Tuck</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/media/icon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .join { max-width: 460px; margin: 12vh auto 0; padding: 0 16px; display: grid; gap: 18px; }
+  .join h1 { font: 500 34px/1.15 var(--serif); }
+  .join .code { font: 600 28px/1 var(--sans); letter-spacing: .12em; padding: 16px; text-align: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .join .open { display: block; text-align: center; text-decoration: none; padding: 14px; border-radius: 999px;
+    background: var(--plum); color: var(--cream); font-weight: 600; }
+  .join .soft { color: var(--ink-soft); font-size: 15px; }
+</style>
+</head>
+<body>
+<!-- Invite links from the app: /join?c=CODE. Opens the app on the invite (tuck://join/CODE);
+     without the app, shows the code to enter after installing. -->
+<main class="join">
+  <h1>You’re invited to a space in Tuck</h1>
+  <p class="soft">Open the invite in the app to see what’s in it and join.</p>
+  <a class="open" id="open" href="tuck://join/">Open in Tuck</a>
+  <p class="soft">Don’t have Tuck yet? <a href="https://play.google.com/store/apps/details?id=dev.jamalmulla.tuck">Get it on Google Play</a> or <a href="/#iphone">join the iPhone waitlist</a>, then go to Browse › Join a space and enter this code:</p>
+  <div class="code" id="code">—</div>
+</main>
+<script>
+(function () {
+  var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!code) return;
+  var app = 'tuck://join/' + code;
+  document.getElementById('open').href = app;
+  document.getElementById('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
+  location.href = app;
+})();
+</script>
+</body>
+</html>
