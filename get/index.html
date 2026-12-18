@@ -7,8 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/media/icon.png">
 <script>
-// One link for bios and posts: Android → Google Play, everything else → the iPhone waitlist
-// (switch iOS to the App Store link at launch). utm_source passes through, so Play Console
+// One link for bios and posts: Android → Google Play, everything else → the App Store. utm_source passes through, so Play Console
 // shows which account sent the install.
 (function () {
   var q = new URLSearchParams(location.search);
@@ -16,11 +15,11 @@
   var ua = navigator.userAgent;
   var play = 'https://play.google.com/store/apps/details?id=dev.jamalmulla.tuck&referrer=' +
     encodeURIComponent('utm_source=' + src + '&utm_medium=social&utm_campaign=get');
-  location.replace(/Android/i.test(ua) ? play : '/?s=' + encodeURIComponent(src) + '#iphone');
+  location.replace(/Android/i.test(ua) ? play : 'https://apps.apple.com/app/id6848182473');
 })();
 </script>
 </head>
 <body style="font-family:system-ui;padding:24px">
-<p><a href="https://play.google.com/store/apps/details?id=dev.jamalmulla.tuck">Get Tuck on Google Play</a> · <a href="/#iphone">iPhone waitlist</a></p>
+<p><a href="https://play.google.com/store/apps/details?id=dev.jamalmulla.tuck">Get Tuck on Google Play</a> · <a href="https://apps.apple.com/app/id6848182473">Get Tuck on the App Store</a></p>
 </body>
 </html>
