@@ -86,7 +86,7 @@ document.querySelectorAll('[data-demo]').forEach(function (button) {
         animate(child, { opacity: [0, 1], y: [8, 0] }, { duration: .25, delay: i * .035 });
       });
       button.disabled = false;
-      button.innerHTML = 'Try again <span aria-hidden="true">↻</span>';
+      button.innerHTML = 'See original <span aria-hidden="true">↻</span>';
       finished = true;
       busy = false;
     }, reduce.matches ? 0 : 750);
