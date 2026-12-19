@@ -46,9 +46,19 @@
       <p class="fine">Free for 7 days, then £3.99 a month or £24.99 a year.</p>
     </div>
     <div class="hero-phone">
+      <div class="demo-halo" aria-hidden="true"></div>
       <div class="demo-phone" aria-label="Interactive Impromptu preview">
         <div class="demo-status"><span>09:41</span><span>●●● ▰</span></div>
-        <div class="demo-panel" id="demo-notes">
+        <div class="demo-panel magic-panel" id="demo-magic">
+          <div class="magic-toolbar"><span>⌄</span><span class="magic-title">New note</span><span>✧</span></div>
+          <div class="magic-stage">
+            <div class="magic-original" id="magic-original"><p>sat dinner party need lamb rosemary potatoes feta. starter burrata, tiramisu for dessert. remind me friday at 5 to buy wine</p><span class="magic-caret" aria-hidden="true"></span></div>
+            <div class="magic-result" id="magic-result" hidden><h3>Dinner party, Saturday</h3><b>Shopping</b><ul class="demo-check"><li>Lamb shoulder</li><li>Rosemary</li><li>Baby potatoes</li><li>Feta</li></ul><b>Menu</b><p>Starter: burrata<br>Dessert: tiramisu</p><div class="demo-tags"><span>#cooking</span><span>#friends</span></div><div class="demo-reminder"><b>Buy wine</b><small>Friday · 17:00</small></div></div>
+          </div>
+          <div class="magic-feedback" id="magic-feedback" role="status" aria-live="polite"><span class="magic-spark" aria-hidden="true">✧</span><span>One thought. No organising.</span></div>
+          <button class="magic-button" id="magic-tidy" type="button">Tidy this note <span aria-hidden="true">✧</span></button>
+        </div>
+        <div class="demo-panel" id="demo-notes" hidden>
           <div class="demo-search">⌕ &nbsp; Search 24 notes</div>
           <div class="demo-tags"><span>#lisbon 5</span><span>#cooking 4</span><span>#health 3</span></div>
           <div class="demo-reminder"><b>Call the dentist about a check-up</b><small>Tomorrow · 10:00</small></div>
@@ -68,8 +78,9 @@
           <div class="demo-note"><b>Standup: ship onboarding fix</b><small>Monday · 09:30</small></div>
           <div class="demo-note"><b>Mum’s birthday present</b><small>Tuesday · 09:00</small></div>
         </div>
-        <nav class="demo-tabs" aria-label="Preview screens"><button type="button" data-demo="notes" aria-pressed="true">▤<span>Notes</span></button><button type="button" data-demo="browse" aria-pressed="false">▦<span>Browse</span></button><button type="button" data-demo="reminders" aria-pressed="false">♧<span>Reminders</span></button></nav>
+        <nav class="demo-tabs" aria-label="Preview screens"><button type="button" data-demo="magic" aria-pressed="true">✧<span>Try it</span></button><button type="button" data-demo="notes" aria-pressed="false">▤<span>Notes</span></button><button type="button" data-demo="browse" aria-pressed="false">▦<span>Browse</span></button><button type="button" data-demo="reminders" aria-pressed="false">♧<span>Reminders</span></button></nav>
       </div>
+      <p class="demo-caption">An interactive example of Impromptu.</p>
     </div>
   </section>
 
@@ -78,7 +89,7 @@
       <h2>One tap from your home screen</h2>
       <p>The widget opens a blank note with the keyboard already up. Type whatever's in your head and put your phone away. No folders to pick, no title to think of.</p>
     </div>
-    <div class="feature-art art-widget"><div class="demo-widget"><span>✎</span> Write something down… <span>✎</span></div></div>
+    <div class="feature-art art-widget"><button type="button" class="demo-widget" id="widget-demo" aria-expanded="false">Write something down… <span>✎</span></button><div class="widget-composer" id="widget-composer" hidden><div class="demo-editor-bar">⌄ <span>✓</span></div><p>Book the train to Lisbon on Friday</p><div class="demo-tags"><span>#lisbon</span><span>#travel</span></div><small>✓ Note saved</small></div></div>
   </section>
 
   <section class="feature wrap flip">
@@ -97,7 +108,7 @@
       <h2>Reminders from one sentence</h2>
       <p>Write “remind me tomorrow at 10 to call the dentist” anywhere in a note and a real reminder is set. Mark it done or snooze it from the notification.</p>
     </div>
-    <div class="feature-art art-card"><div class="demo-reminder large"><span>♧</span><div><b>Call the dentist about a check-up</b><small>Tomorrow · 10:00</small></div></div></div>
+    <div class="feature-art art-card reminder-example"><div class="demo-reminder large" id="reminder-example"><span aria-hidden="true">♧</span><div><b>Call the dentist about a check-up</b><small id="reminder-time">Due now</small></div><div class="reminder-controls"><button type="button" data-reminder-action="snooze" aria-label="Snooze reminder">◷</button><button type="button" data-reminder-action="done" aria-label="Complete reminder">✓</button></div></div><p class="reminder-feedback" id="reminder-feedback" role="status" aria-live="polite">Snooze or mark it done.</p></div>
   </section>
 
   <section class="feature wrap flip">
@@ -123,6 +134,7 @@
   <nav><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/google-keep-alternative/">Google Keep alternative</a></nav>
 </footer>
 
+<script src="/vendor/motion-15.0.3.js" defer></script>
 <script src="/site.js" defer></script>
 </body>
 </html>
