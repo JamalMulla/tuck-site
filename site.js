@@ -1,5 +1,5 @@
 // Analytics (PostHog EU, the app's own project) without cookies: memory persistence means
-// no consent banner is needed. The iOS waitlist is stored as a PostHog person with that email.
+// no consent banner is needed.
 (function () {
   var KEY = 'phc_z7XR3tey67SbejYpohschmErJULapxmcWohMCCz3VMvA';
   var queue = [];
@@ -28,19 +28,15 @@
     if (a) call('capture', ['site_' + a.getAttribute('data-track')]);
   });
 
-  var form = document.getElementById('waitlist');
-  if (!form) return;
-  var msg = document.getElementById('waitlist-msg');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var email = form.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      msg.textContent = 'That email doesn’t look right.';
-      return;
-    }
-    call('identify', [email, { email: email, ios_waitlist: true }]);
-    call('capture', ['ios_waitlist_joined', { email: email }]);
-    form.reset();
-    msg.textContent = 'You’re on the list. We’ll email you once, on launch day.';
-  });
 })();
+
+// Switch between the illustrated app screens.
+document.querySelectorAll('[data-demo]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    document.querySelectorAll('[data-demo]').forEach(function (tab) {
+      var active = tab === button;
+      tab.setAttribute('aria-pressed', String(active));
+      document.getElementById('demo-' + tab.dataset.demo).hidden = !active;
+    });
+  });
+});

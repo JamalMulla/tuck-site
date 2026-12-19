@@ -14,7 +14,7 @@
 <link rel="icon" href="/media/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Impromptu","operatingSystem":"Android","applicationCategory":"ProductivityApplication",
@@ -46,7 +46,30 @@
       <p class="fine">Free for 7 days, then £3.99 a month or £24.99 a year.</p>
     </div>
     <div class="hero-phone">
-      <div class="phone"><video src="/media/tuck.mp4" poster="/media/poster.jpg" autoplay muted loop playsinline aria-label="Impromptu in use: capturing a note, rewriting it, setting a reminder and finding related notes"></video></div>
+      <div class="demo-phone" aria-label="Interactive Impromptu preview">
+        <div class="demo-status"><span>09:41</span><span>●●● ▰</span></div>
+        <div class="demo-panel" id="demo-notes">
+          <div class="demo-search">⌕ &nbsp; Search 24 notes</div>
+          <div class="demo-tags"><span>#lisbon 5</span><span>#cooking 4</span><span>#health 3</span></div>
+          <div class="demo-reminder"><b>Call the dentist about a check-up</b><small>Tomorrow · 10:00</small></div>
+          <small class="demo-label">Pinned · 3</small>
+          <div class="demo-note"><b>Lisbon trip</b><span>☑ Flights booked<br>☑ Apartment in Alfama</span><small>#lisbon</small></div>
+          <div class="demo-note"><b>Weekly shop</b><span>☐ Oat milk<br>☐ Eggs</span><small>#shopping</small></div>
+          <div class="demo-note"><b>Books to read</b><span>• Project Hail Mary<br>• Tomorrow, and Tomorrow, and Tomorrow</span><small>#books</small></div>
+          <small class="demo-label">Recent</small><div class="demo-note"><b>Dinner party, Saturday</b><span>☐ Lamb shoulder</span><small>#cooking #friends</small></div>
+        </div>
+        <div class="demo-panel" id="demo-browse" hidden>
+          <small class="demo-label">Spaces</small><div class="demo-note"><b>＋ New space</b><b>↗ Join a space</b></div>
+          <small class="demo-label">Suggested</small><div class="demo-note"><b>✧ Lisbon <small>6 notes ›</small></b><b>✧ In the kitchen <small>3 notes ›</small></b></div>
+          <small class="demo-label">Tags</small><div class="demo-note"><b># lisbon</b><b># cooking</b><b># health</b><b># books</b><b># family</b></div>
+        </div>
+        <div class="demo-panel" id="demo-reminders" hidden><h3>Upcoming</h3>
+          <div class="demo-note"><b>Call the dentist about a check-up</b><small>Tomorrow · 10:00</small></div>
+          <div class="demo-note"><b>Standup: ship onboarding fix</b><small>Monday · 09:30</small></div>
+          <div class="demo-note"><b>Mum’s birthday present</b><small>Tuesday · 09:00</small></div>
+        </div>
+        <nav class="demo-tabs" aria-label="Preview screens"><button type="button" data-demo="notes" aria-pressed="true">▤<span>Notes</span></button><button type="button" data-demo="browse" aria-pressed="false">▦<span>Browse</span></button><button type="button" data-demo="reminders" aria-pressed="false">♧<span>Reminders</span></button></nav>
+      </div>
     </div>
   </section>
 
@@ -55,7 +78,7 @@
       <h2>One tap from your home screen</h2>
       <p>The widget opens a blank note with the keyboard already up. Type whatever's in your head and put your phone away. No folders to pick, no title to think of.</p>
     </div>
-    <div class="feature-art art-widget"><img src="/media/widget.jpg" alt="Impromptu's home screen widget: Jot something down" loading="lazy"></div>
+    <div class="feature-art art-widget"><div class="demo-widget"><span>✎</span> Jot something down <span>＋</span></div></div>
   </section>
 
   <section class="feature wrap flip">
@@ -64,8 +87,8 @@
       <p>“dinner party sat need lamb rosemary potatoes check olive oil” becomes a menu with headings and a shopping checklist. Every note gets tagged as it's saved. Prefer your own version? One tap undoes it.</p>
     </div>
     <div class="feature-art art-pair">
-      <figure><img src="/media/note-raw.jpg" alt="A messy note as typed" loading="lazy"><figcaption>What you typed</figcaption></figure>
-      <figure><img src="/media/note-formatted.jpg" alt="The same note, tidied into a menu and checklist" loading="lazy"><figcaption>What Impromptu made of it</figcaption></figure>
+      <figure><div class="demo-editor"><div class="demo-editor-bar">⌄ <span>✧　•••　✎</span></div><p>dinner party sat need lamb shoulder rosemary garlic baby potatoes feta lemons 3 bottles red. starter burrata w peaches? main slow roast lamb. dessert tiramisu make fri night</p></div><figcaption>What you typed</figcaption></figure>
+      <figure><div class="demo-editor"><div class="demo-editor-bar">⌄ <span>✧　•••　✎</span></div><b>Dinner party, Saturday</b><b>Shopping</b><ul class="demo-check"><li>Lamb shoulder</li><li>Rosemary and garlic</li><li>Baby potatoes</li><li>Feta and lemons</li></ul><b>Menu</b><p>• Starter: burrata with peaches<br>• Main: slow-roast lamb<br>• Dessert: tiramisu</p></div><figcaption>What Impromptu made of it</figcaption></figure>
     </div>
   </section>
 
@@ -74,7 +97,7 @@
       <h2>Say “remind me” like a person</h2>
       <p>Write “remind me tomorrow at 10 to call the dentist” anywhere in a note and a real reminder is set. Mark it done or snooze it from the notification.</p>
     </div>
-    <div class="feature-art art-card"><img src="/media/reminder-card.jpg" alt="A reminder card: Call the dentist about a check-up" loading="lazy"></div>
+    <div class="feature-art art-card"><div class="demo-reminder large"><span>♧</span><div><b>Call the dentist about a check-up</b><small>Tomorrow · 10:00</small></div></div></div>
   </section>
 
   <section class="feature wrap flip">
@@ -82,8 +105,8 @@
       <h2>It knows what goes together</h2>
       <p>Open a note and see the others like it, matched by meaning rather than exact words. Notes on the same subject gather into collections that name themselves, like “Lisbon trip” or “In the kitchen”.</p>
     </div>
-    <div class="feature-art art-card"><img src="/media/related-cards.jpg" alt="Related notes about a Lisbon trip" loading="lazy">
-      <div class="tiles"><img src="/media/tile-0.jpg" alt="Collection: Lisbon trip" loading="lazy"><img src="/media/tile-1.jpg" alt="Collection: In the kitchen" loading="lazy"></div>
+    <div class="feature-art art-card"><div class="demo-related"><h3>Related</h3><small>2 notes, newest first</small><div class="demo-note"><b>Leo’s Lisbon list: Taberna da Rua das Flores</b><small>#lisbon #food</small></div><div class="demo-note"><b>Sintra: Pena Palace first thing</b><small>#lisbon</small></div></div>
+      <div class="tiles"><div class="demo-note"><b>✧ Lisbon</b><small>6 notes</small></div><div class="demo-note"><b>✧ In the kitchen</b><small>3 notes</small></div></div>
     </div>
   </section>
 
