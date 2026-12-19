@@ -203,15 +203,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .magic-caret { animation: none; } }
 
-/* A blue stage gives the useful interaction a focal point, with the rest of the page quiet. */
-.hero-phone { padding: clamp(22px, 4vw, 48px) 20px 18px; border-radius: 34px; background: radial-gradient(ellipse at 30% 12%, #476ce3 0%, #2750c7 36%, #131a2b 100%); }
-.demo-halo { inset: 5% 5% 10%; background: radial-gradient(ellipse, #91adff55, transparent 66%); }
-.hero-phone .demo-caption { color: #e0eafe; }
-.hero-phone .demo-phone { box-shadow: 0 28px 65px #07122b80, 0 8px 20px #07122b45; }
+/* Preserve the proportions of an actual phone, even as the content changes. */
+.hero-phone { padding: 0; background: none; border-radius: 0; }
+.demo-halo { display: none; }
+.demo-phone { display: flex; flex-direction: column; width: min(354px, 100%); height: min(767px, calc(216.67vw - 69.34px)); min-height: 0; aspect-ratio: 9 / 19.5; overflow: hidden; border-radius: 35px; box-shadow: 0 24px 60px #131a2b24, 0 6px 18px #131a2b16; }
+.demo-panel { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.magic-stage { flex: 1; min-height: 0; }
+.demo-tabs { flex-shrink: 0; }
 .art-pair { padding: 15px; border-radius: 26px; background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
 @media (max-width: 480px) {
-  .hero-phone { padding: 13px 9px 11px; border-radius: 25px; }
-  .demo-phone { width: min(100%, 350px); }
+  .demo-phone { width: min(320px, 100%); height: min(693px, calc(216.67vw - 69.34px)); border-radius: 32px; }
   .art-pair { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 12px; }
   .demo-editor { font-size: 14px; min-height: auto; padding: 17px; }
   .demo-editor-bar { font-size: 13px; }
