@@ -217,3 +217,23 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   .demo-editor { font-size: 14px; min-height: auto; padding: 17px; }
   .demo-editor-bar { font-size: 13px; }
 }
+
+/* Search landing pages share the product site's typography and palette. */
+.guide .intro { font-size: 21px; line-height: 1.55; }
+.guide p + p { margin-top: 16px; }
+.guide ol { padding-left: 1.4em; }
+.example-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
+.example-pair > div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; overflow-wrap: anywhere; }
+.example-pair strong { display: block; margin-bottom: 12px; font-size: 14px; color: var(--accent); }
+.example-pair small { color: var(--accent); }
+.guide-cta { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 24px; }
+.guide-cta h2 { margin-top: 0; }
+.guide-cta .play { display: inline-flex; margin-top: 18px; }
+.discovery { border-top: 1px solid var(--line); padding-block: 40px 60px; }
+.guide-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0 48px; }
+.guide-links a { padding: 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; background: var(--card); }
+.guide-links a:hover { border-color: var(--accent); color: var(--accent); }
+.answers { max-width: 760px; }
+.answers dt { font-weight: 600; margin-top: 24px; }
+.answers dd { margin: 6px 0 0; color: var(--ink-soft); }
+@media (max-width: 600px) { .example-pair, .guide-links { grid-template-columns: 1fr; } }

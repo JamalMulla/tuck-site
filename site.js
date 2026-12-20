@@ -25,7 +25,7 @@
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-track]');
-    if (a) call('capture', ['site_' + a.getAttribute('data-track')]);
+    if (a) call('capture', ['site_' + a.getAttribute('data-track'), { page_path: location.pathname, destination: a.href || null, referrer: document.referrer || null }]);
   });
 
 })();
