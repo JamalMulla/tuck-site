@@ -230,7 +230,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .guide-cta h2 { margin-top: 0; }
 .guide-cta .play { display: inline-flex; margin-top: 18px; }
 .discovery { border-top: 1px solid var(--line); padding-block: 40px 60px; }
-.guide-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0 48px; }
+.guide-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0 0; }
 .guide-links a { padding: 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; background: var(--card); }
 .guide-links a:hover { border-color: var(--accent); color: var(--accent); }
 .answers { max-width: 760px; }
@@ -238,17 +238,4 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .answers dd { margin: 6px 0 0; color: var(--ink-soft); }
 @media (max-width: 600px) { .example-pair, .guide-links { grid-template-columns: 1fr; } }
 
-.bar-nav { display: flex; align-items: center; gap: 20px; }
-.bar-guides { color: var(--ink-soft); font-size: 14px; font-weight: 500; text-decoration: none; padding-block: 10px; }
-.bar-guides:hover, .bar-guides:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 #guides { scroll-margin-top: 24px; }
-@media (max-width: 600px) {
-  .bar-nav { gap: 12px; }
-  .bar-guides { font-size: 13px; }
-}
-@media (max-width: 360px) {
-  .bar-nav { gap: 8px; }
-  .bar-nav .bar-cta { font-size: 12px; padding: 8px 9px; white-space: nowrap; }
-  .bar .brand { font-size: 20px; gap: 6px; }
-  .bar .brand img { width: 28px; height: 28px; }
-}
