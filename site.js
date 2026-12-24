@@ -51,15 +51,15 @@
   var list = $('join-notes');
   if (list) {
     var NOTES = [
-      { title: 'Weekly shop', lines: ['☐ Eggs', '☐ Coffee beans'] },
+      { title: 'Shopping list', lines: ['☐ Eggs', '☐ Coffee beans'] },
       { title: 'Books to read', lines: ['• Dune', '• The Overstory'] },
       { title: 'Gate code 4417', lines: [] },
     ];
     var TRIES = [
-      { text: 'wanna read piranesi', note: 1, line: '• Wanna read Piranesi.', said: 'Added to “Books to read”' },
-      { text: 'oat milk', note: 0, line: '☐ oat milk', said: 'Added to “Weekly shop”' },
+      { text: 'oat milk', note: 0, line: '☐ oat milk', said: 'Added to “Shopping list”' },
       { text: 'gate code is 5520 now', note: 2, title: 'Gate code 5520', said: 'Updated “Gate code”' },
-      { text: 'i should sort out the shed', back: 'I should sort out the shed.', said: 'It’ll come back another day' },
+      { text: 'i should sort out the shed', back: 'I should sort out the shed.', said: 'You’ll see it again in two weeks' },
+      { text: 'wanna read piranesi', note: 1, line: '• Wanna read Piranesi.', said: 'Added to “Books to read”' },
     ];
     var write = $('join-text');
     var toast = $('join-toast');
@@ -176,7 +176,7 @@
     motion.inView('.feature-art', function (element) {
       animate(element, { opacity: [.5, 1], y: [20, 0] }, { duration: .5, ease: 'easeOut' });
     }, { amount: .25 });
-    // The new line arrives in the one list; what was meant to be done comes back.
+    // The new line arrives in the one list; the forgotten to-do is shown again.
     motion.inView('.compare', function (element) {
       element.querySelectorAll('.pile .demo-note').forEach(function (n, i) { animate(n, { opacity: [0, 1], y: [-16, 0] }, { duration: .4, delay: i * .22 }); });
       animate(element.querySelector('.fresh'), { opacity: [0, 1], x: [-60, 0] }, { duration: .6, delay: .9, ease: 'easeOut' });
