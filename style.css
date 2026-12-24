@@ -245,3 +245,43 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   #guides .guide-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   #guides .guide-links a { display: flex; align-items: center; padding: 12px; font-size: 14px; line-height: 1.4; }
 }
+
+/* Notes joining the ones already there. */
+#join-demo { position: relative; height: auto; aspect-ratio: auto; font-size: 15px; }
+.join-notes { height: 430px; overflow: hidden; }
+.join-notes .demo-note { margin: 0 0 10px; padding: 14px 16px; border: 1px solid var(--line); }
+.join-notes .demo-note span { white-space: pre; }
+.demo-note .fresh { color: var(--ink); }
+.join-notes .hit, .demo-note.back { border: 1px solid var(--accent); }
+.demo-note.back { padding: 16px 18px; background: var(--card); }
+.demo-note.back > small, .demo-note .back-words { color: var(--accent); font-weight: 500; }
+.join-toast { position: absolute; left: 13px; right: 13px; bottom: 84px; padding: 11px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 500; text-align: center; }
+.join-toast[hidden] { display: none; }
+.join-write { min-height: 54px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: 16px; white-space: nowrap; }
+.join-write .magic-caret { margin: 0 0 0 1px; }
+#join-text { display: inline-block; }
+.join-ghost { position: absolute; z-index: 2; font-size: 16px; font-weight: 500; white-space: nowrap; pointer-events: none; }
+.join-tries { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px auto 0; max-width: 420px; }
+.join-tries button { font: 500 14px/1.3 var(--sans); min-height: 44px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; cursor: pointer; }
+.join-tries button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.feature-copy p + p { margin-top: 14px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: end; }
+.compare .demo-note { border: 1px solid var(--line); padding: 13px 15px; font-size: 15px; background: var(--paper); }
+.compare .pile .demo-note:nth-child(odd) { rotate: -1.2deg; }
+.compare .pile .demo-note:nth-child(even) { rotate: 1.4deg; }
+.compare .one { border-color: var(--accent); background: var(--card); padding: 18px; gap: 7px; }
+.art-card .said { padding: 16px 18px; border: 1px solid var(--line); background: var(--paper); }
+.later-label { text-align: center; color: var(--ink-soft); }
+.back-actions { display: flex; gap: 6px; margin: 6px 0 0 -10px; }
+.back-actions button { font: 500 15px/1 var(--sans); min-height: 44px; padding: 0 10px; color: var(--accent); background: none; border: 0; cursor: pointer; }
+.art-card .demo-reminder.large { margin: 0; justify-content: space-between; }
+@media (max-width: 480px) {
+  .join-notes { height: 400px; }
+  .compare { gap: 10px; }
+  .compare .demo-note { font-size: 13px; padding: 11px 12px; }
+}
+.reminder-controls .words { width: auto; padding: 0 16px; border-radius: 999px; font: 500 14px/1 var(--sans); }
+.feature-art.compare figcaption, .post figcaption { text-align: center; }
+.post .demo-note { border: 1px solid var(--line); padding: 14px 16px; font-size: 16px; }
+.post .compare { margin: 28px 0; }
+.post td:not(:first-child), .post th:not(:first-child) { width: 55%; }
