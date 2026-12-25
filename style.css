@@ -404,3 +404,9 @@ body::before { content: ''; position: absolute; inset: 0 0 auto; height: 760px; 
 .ps-tabs .on { color: var(--ink); }
 .ps-tabs .on i { color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, var(--paper)); }
 @media (max-width: 480px) { .phone-shell { width: min(346px, 100%); } }
+
+.guide > .ctas { margin: 28px 0 14px; }
+.guide > table { width: 100%; table-layout: fixed; }
+.guide > table :is(th, td) { width: auto; }
+.guide > table :is(th, td):first-child { width: 42%; }
+.guide .ctas .play { justify-content: center; }
