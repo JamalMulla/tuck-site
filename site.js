@@ -47,106 +47,128 @@
     return n;
   }
 
-  // Thoughts flying into the notes already there.
+  // The app's home screen. A thought is written above the notes, then falls into the one it
+  // belongs in, as in the app's onboarding.
   var list = $('join-notes');
   if (list) {
     var NOTES = [
-      { title: 'Shopping list', lines: ['☐ Eggs', '☐ Coffee beans'] },
-      { title: 'Books to read', lines: ['• Dune', '• The Overstory'] },
-      { title: 'Gate code 4417', lines: [] },
+      { title: 'Shopping list', box: true, lines: ['Eggs', 'Coffee beans'], tag: '#shopping', ago: '1d ago' },
+      { title: 'Books to read', lines: ['Dune', 'The Overstory'], tag: '#books', ago: '3d ago' },
+      { title: 'Gate code 4417', lines: [], tag: '#home', ago: '2w ago' },
     ];
     var TRIES = [
-      { text: 'oat milk', note: 0, line: '☐ oat milk', said: 'Added to “Shopping list”' },
+      { text: 'oat milk', note: 0, line: 'oat milk', said: 'Added to “Shopping list”' },
       { text: 'gate code is 5520 now', note: 2, title: 'Gate code 5520', said: 'Updated “Gate code”' },
-      { text: 'i should sort out the shed', back: 'I should sort out the shed.', said: 'You’ll see it again in two weeks' },
-      { text: 'wanna read piranesi', note: 1, line: '• Wanna read Piranesi.', said: 'Added to “Books to read”' },
+      { text: 'i should sort out the shed', back: 'I should sort out the shed.' },
+      { text: 'wanna read piranesi', note: 1, line: 'Wanna read Piranesi.', said: 'Added to “Books to read”' },
     ];
-    var write = $('join-text');
-    var toast = $('join-toast');
+    var slot = $('join-slot');
     var buttons = Array.from(document.querySelectorAll('[data-try]'));
+    var EASE = 'cubic-bezier(.65, 0, .35, 1)';
+    var OUT = 'cubic-bezier(.22, 1, .36, 1)';
     // Bumped to abandon whatever is playing.
     var turn = 0;
     var next = 0;
-    var wait = function (ms) { return new Promise(function (done) { setTimeout(done, reduce.matches ? Math.min(ms, 60) : ms); }); };
+    var wait = function (ms) { return new Promise(function (done) { setTimeout(done, reduce.matches ? 0 : ms); }); };
+    var move = function (node, frames, ms, ease) {
+      if (reduce.matches || !node.animate) return Promise.resolve();
+      return node.animate(frames, { duration: ms, easing: ease || OUT, fill: 'backwards' }).finished.catch(function () {});
+    };
+    var rise = function (node) { return move(node, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 520); };
+    var lineOf = function (n, text) { return el('span', n.box ? 'ps-line box' : 'ps-line', text); };
     var draw = function () {
       list.replaceChildren.apply(list, NOTES.map(function (n) {
-        var card = el('div', 'demo-note');
-        card.append(el('b', '', n.title));
-        n.lines.forEach(function (l) { card.append(el('span', '', l)); });
+        var card = el('div', 'ps-note');
+        card.append(el('b', '', n.title), el('small', 'ps-ago', n.ago));
+        n.lines.forEach(function (l) { card.append(lineOf(n, l)); });
+        card.append(el('small', 'ps-tag', n.tag));
         return card;
       }));
-      toast.hidden = true;
-      write.textContent = '';
-    };
-    // From where it was typed to where it belongs.
-    var fly = function (target, text) {
-      if (reduce.matches || !motion) return Promise.resolve();
-      var phone = $('join-demo').getBoundingClientRect();
-      var from = write.getBoundingClientRect();
-      var to = target.getBoundingClientRect();
-      var ghost = el('span', 'join-ghost', text);
-      ghost.style.left = from.left - phone.left + 'px';
-      ghost.style.top = from.top - phone.top + 'px';
-      $('join-demo').append(ghost);
-      target.style.opacity = 0;
-      return motion.animate(ghost, { x: [0, to.left - from.left], y: [0, to.top - from.top], rotate: [0, -3, 0] }, { duration: 0.75, ease: [0.5, 0, 0.2, 1] })
-        .finished.then(function () { ghost.remove(); target.style.opacity = ''; });
+      slot.replaceChildren();
+      list.classList.remove('filed');
     };
     var play = async function (i) {
       var mine = ++turn;
       var gone = function () { return mine !== turn; };
       var t = TRIES[i];
-      document.querySelectorAll('.join-ghost').forEach(function (g) { g.remove(); });
       buttons.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
       draw();
-      for (var c = 1; c <= t.text.length; c++) {
-        write.textContent = t.text.slice(0, c);
-        await wait(38);
-        if (gone()) return;
-      }
-      await wait(600);
+      move($('join-compose'), [{ transform: 'none' }, { transform: 'scale(.86)' }, { transform: 'none' }], 380);
+      await wait(260);
       if (gone()) return;
-      if (t.back) {
-        animate(write, { opacity: [1, 0], y: [0, -14] }, { duration: 0.35 });
-        await wait(380);
+
+      var paper = el('div', 'ps-paper');
+      var words = el('span', 'ps-words');
+      paper.append(words, el('span', 'magic-caret'));
+      slot.append(paper);
+      rise(paper);
+      await wait(420);
+      for (var c = 1; c <= t.text.length; c++) {
         if (gone()) return;
-        write.textContent = '';
-        animate(write, { opacity: 1, y: 0 }, { duration: 0 });
-        toast.textContent = t.said;
-        toast.hidden = false;
-        await wait(1500);
-        if (gone()) return;
-        toast.textContent = 'Two weeks later';
-        var card = el('div', 'demo-note back');
-        card.append(el('small', '', 'Worth another look'), el('b', '', t.back), el('span', 'back-words', 'Done   Later   Let it go'));
-        list.prepend(card);
-        animate(card, { opacity: [0, 1], y: [-18, 0] }, spring);
-      } else {
-        var home = list.children[t.note];
-        var target = t.title ? home.querySelector('b') : home.appendChild(el('span', 'fresh', t.line));
-        var landing = fly(target, t.text);
-        write.textContent = '';
-        await landing;
-        if (gone()) return;
-        if (t.title) target.textContent = t.title;
-        home.classList.add('hit');
-        animate(home, { scale: [1, 1.025, 1] }, { duration: 0.4 });
-        toast.textContent = t.said;
-        toast.hidden = false;
+        words.textContent = t.text.slice(0, c);
+        await wait(45);
       }
-      animate(toast, { opacity: [0, 1], y: [8, 0] }, { duration: 0.25 });
+      await wait(700);
+      if (gone()) return;
+      paper.lastChild.remove();
+
+      if (t.back) {
+        await move(paper, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-12px)' }], 420, EASE);
+        if (gone()) return;
+        var later = el('small', 'ps-later', 'Two weeks later');
+        slot.replaceChildren(later);
+        rise(later);
+        await wait(1300);
+        if (gone()) return;
+        var again = el('div', 'ps-back');
+        var answers = el('span', 'ps-answers');
+        ['Done', 'Later', 'Let it go'].forEach(function (a) { answers.append(el('em', '', a)); });
+        again.append(el('small', '', 'Worth another look'), el('b', '', t.back), answers);
+        slot.replaceChildren(again);
+        rise(again);
+      } else {
+        // Drawn where it ends up, and moved from where it was written.
+        var home = list.children[t.note];
+        var from = words.getBoundingClientRect();
+        var target = t.title ? home.querySelector('b') : lineOf(NOTES[t.note], t.line);
+        if (!t.title) home.insertBefore(target, home.querySelector('.ps-tag'));
+        var flying = t.title ? el('span', 'ps-flying', t.text) : target;
+        if (t.title) home.append(flying);
+        var to = flying.getBoundingClientRect();
+        // A line starts with its bullet or box; the words are what should line up.
+        var x = from.left - to.left - (t.title ? 0 : 22);
+        var y = from.top - to.top;
+        flying.classList.add('moving');
+        paper.classList.add('left');
+        move(paper, [{ opacity: 1 }, { opacity: 0 }], 260);
+        list.classList.add('filed');
+        home.classList.add('home-note');
+        await move(flying, [
+          { transform: 'translate(' + x + 'px,' + y + 'px)' },
+          { transform: 'translate(' + x / 2 + 'px,' + y / 2 + 'px) rotate(-3deg)' },
+          { transform: 'none' },
+        ], 800, EASE);
+        if (gone()) return;
+        flying.classList.remove('moving');
+        if (t.title) { flying.remove(); target.textContent = t.title; }
+        home.classList.add('hit');
+        var card = el('div', 'ps-filed');
+        card.append(el('i', '', '↓'), el('b', '', '“' + t.text + '”'), el('small', '', t.said), el('em', '', 'Undo'));
+        slot.replaceChildren(card);
+        rise(card);
+      }
       next = (i + 1) % TRIES.length;
-      await wait(3200);
+      await wait(3400);
       if (!gone() && !reduce.matches) play(next);
     };
     draw();
     buttons.forEach(function (b) { b.addEventListener('click', function () { play(Number(b.dataset.try)); }); });
     // Only while it can be seen.
-    if (motion && !reduce.matches) motion.inView('#join-demo', function () {
-      play(next);
-      return function () { turn++; };
-    }, { amount: 0.4 });
-    else { write.textContent = TRIES[0].text; }
+    if (reduce.matches || !window.IntersectionObserver) play(0);
+    else new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) play(next);
+      else turn++;
+    }, { threshold: 0.4 }).observe($('join-demo'));
   }
 
   document.querySelectorAll('[data-back]').forEach(function (b) {
@@ -186,4 +208,79 @@
       animate(element.querySelector('.back'), { opacity: [0, 1], y: [30, 0] }, { duration: .6, delay: 1.2, ease: 'easeOut' });
     }, { amount: .5 });
   }
+})();
+
+// The app's onboarding, on the page: headings come into focus a word at a time, and loose
+// thoughts fall into the notes they belong in. Without this script everything is simply there.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+  function whenSeen(node, amount, run) {
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      seen.disconnect();
+      run();
+    }, { threshold: amount });
+    seen.observe(node);
+  }
+
+  document.querySelectorAll('main h1, main h2').forEach(function (title) {
+    if (title.children.length) return;
+    var words = title.textContent.trim().split(/\s+/);
+    title.replaceChildren();
+    words.forEach(function (word, i) {
+      var span = document.createElement('span');
+      span.className = 'word';
+      span.style.setProperty('--i', i);
+      span.textContent = word;
+      title.append(span, ' ');
+    });
+    whenSeen(title, 0.4, function () { title.classList.add('said'); });
+  });
+
+  var stage = document.querySelector('.stage');
+  if (!stage) return;
+  var DRIFT = 1500;
+  var EACH = 420;
+  var FALL = 800;
+  var air = stage.querySelector('.air');
+  var code = stage.querySelector('[data-was]');
+  var now = code.textContent;
+  var thoughts = Array.from(stage.querySelectorAll('.thought')).map(function (node) {
+    return { node: node, lands: node.textContent, home: node.closest('.home'), placed: false };
+  });
+  code.textContent = code.dataset.was;
+  thoughts.forEach(function (t) { t.node.textContent = t.node.dataset.wrote; });
+  // Each floats somewhere over the notes, measured from its place in one.
+  function scatter() {
+    var sky = air.getBoundingClientRect();
+    thoughts.forEach(function (t) {
+      if (t.placed) return;
+      var d = t.node.dataset;
+      var spot = sky.width < 600 ? d.small.split(',') : [d.x, d.y];
+      t.node.style.transform = 'none';
+      var at = t.node.getBoundingClientRect();
+      var left = Math.min(sky.left + sky.width * spot[0] / 100, sky.right - at.width * 1.25);
+      t.node.style.transform = 'translate(' + (left - at.left) + 'px,' + (sky.top + sky.height * spot[1] / 100 - at.top) + 'px) rotate(' + d.turn + 'deg) scale(1.2)';
+    });
+  }
+  stage.classList.add('loose');
+  scatter();
+  if (document.fonts) document.fonts.ready.then(scatter);
+  window.addEventListener('resize', scatter);
+  whenSeen(stage, 0.55, function () {
+    stage.classList.add('adrift');
+    thoughts.forEach(function (t, i) {
+      setTimeout(function () {
+        t.placed = true;
+        t.node.classList.add('falling');
+        t.node.textContent = t.lands;
+        t.node.style.transform = 'none';
+        setTimeout(function () {
+          t.home.classList.add('landed');
+          if (t.home.contains(code)) code.textContent = now;
+          if (i === thoughts.length - 1) stage.classList.add('settled');
+        }, FALL);
+      }, DRIFT + i * EACH);
+    });
+  });
 })();
