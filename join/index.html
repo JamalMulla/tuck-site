@@ -24,6 +24,7 @@
   <h1>You’re invited to a space in Impromptu</h1>
   <p class="soft">Open the invite in the app to see what’s in it and join.</p>
   <a class="open" id="open" href="tuck://join/">Open in Impromptu</a>
+  <a class="open" id="web" href="https://app.impromptunotes.com/join">Join on the web</a>
   <p class="soft">Don’t have Impromptu yet? <a href="https://play.google.com/store/apps/details?id=dev.jamalmulla.tuck">Get it on Google Play</a> or <a href="https://apps.apple.com/app/id6848182473">the App Store</a>, then go to Browse › Join a space and enter this code:</p>
   <div class="code" id="code">—</div>
 </main>
@@ -33,8 +34,9 @@
   if (!code) return;
   var app = 'tuck://join/' + code;
   document.getElementById('open').href = app;
+  document.getElementById('web').href = 'https://app.impromptunotes.com/join?code=' + encodeURIComponent(code);
   document.getElementById('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
-  location.href = app;
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) location.href = app;
 })();
 </script>
 </body>
