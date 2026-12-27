@@ -266,6 +266,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .post .compare { margin: 28px 0; }
 .post td:not(:first-child), .post th:not(:first-child) { width: 55%; }
 .hero h1.long { font-size: clamp(2.1rem, 4.2vw, 3.4rem); }
+.hero-who { margin-top: 20px; font-size: 1.2rem; color: var(--ink-soft); }
 .hero-examples { margin: 24px 0 28px; }
 .hero-examples dt { font-weight: 500; }
 .hero-examples dd { margin: 0 0 12px; color: var(--ink-soft); }
@@ -316,7 +317,7 @@ body::before { content: ''; position: absolute; inset: 0 0 auto; height: 760px; 
 /* Each example sits in its own patch of light, in place of ruled lines. */
 .feature, .points, .discovery { border-top: 0; }
 .feature { padding: 56px 0; }
-#difference { padding-top: 104px; }
+#can-do + .feature { padding-top: 104px; }
 .feature-art { padding: clamp(20px, 3.4vw, 44px); border-radius: 32px; align-content: center; min-height: 330px;
   background: radial-gradient(ellipse 90% 90% at 50% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 100%), var(--card); }
 .feature-art .demo-note, .feature-art .demo-reminder.large { background: var(--paper); box-shadow: 0 10px 30px #131a2b12; }
@@ -338,7 +339,7 @@ body::before { content: ''; position: absolute; inset: 0 0 auto; height: 760px; 
   .answers-row { gap: 10px; flex-wrap: wrap; }
   .stage figcaption { font-size: 13px; margin-top: 10px; }
   .feature { padding: 36px 0; }
-  #difference { padding-top: 64px; }
+  #can-do + .feature { padding-top: 64px; }
   .feature-art { min-height: 0; }
 }
 
