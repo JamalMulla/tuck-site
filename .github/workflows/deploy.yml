@@ -1,0 +1,40 @@
+name: Deploy marketing website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: impromptu-site
+  cancel-in-progress: true
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: GIT_SHA=${{ github.sha }}
+          tags: |
+            ghcr.io/jamalmulla/impromptu-site:${{ github.sha }}
+            ghcr.io/jamalmulla/impromptu-site:latest
+      - name: Deploy
+        if: vars.WEB_DEPLOY_READY == '1'
+        env:
+          WATCHTOWER_TOKEN: ${{ secrets.WATCHTOWER_TOKEN }}
+          GIT_SHA: ${{ github.sha }}
+        run: |
+          curl --fail-with-body --retry 3 -X POST -H "Authorization: Bearer $WATCHTOWER_TOKEN" https://app.impromptunotes.com/v1/update
+          for attempt in $(seq 1 30); do
+            if [ "$(curl -fsS https://impromptunotes.com/api/health | jq -r .sha)" = "$GIT_SHA" ]; then exit 0; fi
+            sleep 10
+          done
