@@ -35,6 +35,7 @@ jobs:
         run: |
           curl --fail-with-body --retry 3 -X POST -H "Authorization: Bearer $WATCHTOWER_TOKEN" https://app.impromptunotes.com/v1/update
           for attempt in $(seq 1 30); do
-            if [ "$(curl -fsS https://impromptunotes.com/api/health | jq -r .sha)" = "$GIT_SHA" ]; then exit 0; fi
+            if [ "$(curl -fsS --resolve impromptunotes.com:443:139.59.169.213 https://impromptunotes.com/api/health | jq -r .sha)" = "$GIT_SHA" ]; then exit 0; fi
             sleep 10
           done
+          exit 1
