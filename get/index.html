@@ -7,15 +7,26 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/media/icon.png">
 <script>
-// One link for bios and posts: Android → Google Play, everything else → the App Store. utm_source passes through, so Play Console
-// shows which account sent the install.
+// One link for bios, posts and creators: /get?s=NAME. Android → Google Play, everything else → the App Store.
+// NAME goes with it, so Play Console and App Store Connect (Analytics → Campaigns, once 5 people have
+// installed) show which one sent the install. Clicks are counted in PostHog, without cookies.
 (function () {
   var q = new URLSearchParams(location.search);
-  var src = q.get('s') || q.get('utm_source') || 'direct';
-  var ua = navigator.userAgent;
+  var src = (q.get('s') || q.get('utm_source') || 'direct').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30) || 'direct';
+  var android = /Android/i.test(navigator.userAgent);
   var play = 'https://play.google.com/store/apps/details?id=dev.jamalmulla.tuck&referrer=' +
     encodeURIComponent('utm_source=' + src + '&utm_medium=social&utm_campaign=get');
-  location.replace(/Android/i.test(ua) ? play : 'https://apps.apple.com/app/id6848182473');
+  var apple = 'https://apps.apple.com/app/apple-store/id6848182473?pt=128082808&ct=' + src + '&mt=8';
+  try {
+    // A plain-text beacon still goes out while the page is leaving for the store.
+    navigator.sendBeacon('https://eu.i.posthog.com/i/v0/e/', JSON.stringify({
+      api_key: 'phc_z7XR3tey67SbejYpohschmErJULapxmcWohMCCz3VMvA',
+      event: 'site_get_link',
+      distinct_id: 'get-' + Math.random().toString(36).slice(2),
+      properties: { source: src, store: android ? 'google_play' : 'app_store', $process_person_profile: false },
+    }));
+  } catch (e) {}
+  location.replace(android ? play : apple);
 })();
 </script>
 </head>
